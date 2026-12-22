@@ -1,0 +1,66 @@
+erDiagram
+    USERS ||--o{ CATEGORIES : owns
+    USERS ||--o{ TASKS : owns
+    USERS ||--o{ EVENTS : owns
+    USERS ||--o{ NOTES : owns
+    USERS ||--o{ TAGS : owns
+    CATEGORIES |o--o{ TASKS : groups
+    CATEGORIES |o--o{ EVENTS : groups
+    CATEGORIES |o--o{ NOTES : groups
+    TASKS ||--o{ TASK_TAGS : has
+    TAGS ||--o{ TASK_TAGS : used_in
+    USERS {
+        int id PK
+        varchar email UK
+        varchar password_hash
+        varchar name
+        varchar role
+        boolean is_blocked
+        timestamptz created_at
+    }
+    CATEGORIES {
+        int id PK
+        int user_id FK
+        varchar name
+        char color
+    }
+    TASKS {
+        int id PK
+        int user_id FK
+        int category_id FK
+        varchar title
+        text description
+        varchar status
+        smallint priority
+        timestamptz due_date
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    TAGS {
+        int id PK
+        int user_id FK
+        varchar name
+    }
+    TASK_TAGS {
+        int task_id PK
+        int tag_id PK
+    }
+    EVENTS {
+        int id PK
+        int user_id FK
+        int category_id FK
+        varchar title
+        text description
+        varchar location
+        timestamptz starts_at
+        timestamptz ends_at
+    }
+    NOTES {
+        int id PK
+        int user_id FK
+        int category_id FK
+        varchar title
+        text content
+        timestamptz created_at
+        timestamptz updated_at
+    }
